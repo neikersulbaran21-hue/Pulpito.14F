@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para Púlpito🐙💕</title>
+
+  <!-- Tipografía Raleway -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffd6e0, #ff9bb3);
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .hint {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    /* Texto inicial */
+    .intro-text {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      position: relative;
+      text-shadow: 0 0 6px rgba(255,255,255,0.6);
+
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      animation: introFade 1.8s ease forwards;
+    }
+
+    .intro-text::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 180%;
+      height: 260%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%);
+      filter: blur(22px);
+      opacity: 0;
+      z-index: -1;
+      animation: introGlow 2.2s ease forwards;
+    }
+
+    @keyframes introFade {
+      0%   { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      60%  { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 1; }
+    }
+
+    @keyframes introGlow {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      60%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0.85; }
+    }
+
+    .heart-plant {
+      width: 330px;
+      height: 420px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      position: relative;
+    }
+
+    .heart-plant:hover {
+      transform: scale(1.03);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Glow alrededor del árbol */
+    .glow {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 360px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 60%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+      filter: blur(4px);
+    }
+
+    .active-glow {
+      opacity: 1;
+    }
+
+    /* Estado inicial */
+    .tree-part,
+    .branch,
+    .leaf-heart {
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .seed-heart {
+      opacity: 1;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    /* Transiciones */
+    .branch {
+      transform: scale(0);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .tree-part {
+      transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+    }
+
+    .leaf-heart {
+      transform: scale(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    /* Activación */
+    .active .seed-heart {
+      opacity: 0;
+      transform: translateY(20px) scale(0.6);
+    }
+
+    .active .branch {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .active .tree-part {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .active .leaf-heart {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Animación flotante */
+    .leaf-heart {
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-6px) scale(1.05); }
+    }
+
+    /* Delays para brotar uno por uno */
+    .leaf1 { transition-delay: 0.4s; }
+    .leaf2 { transition-delay: 0.55s; }
+    .leaf3 { transition-delay: 0.7s; }
+    .leaf4 { transition-delay: 0.85s; }
+    .leaf5 { transition-delay: 1.0s; }
+    .leaf6 { transition-delay: 1.15s; }
+    .leaf7 { transition-delay: 1.3s; }
+    .leaf8 { transition-delay: 1.45s; }
+    .leaf9 { transition-delay: 1.6s; }
+    .leaf10 { transition-delay: 1.75s; }
+
+    .message {
+      margin-top: 18px;
+      font-size: 16px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s ease 1.8s, transform 1s ease 1.8s;
+    }
+
+    .show-message {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón */
+    .accept-btn {
+      margin-top: 16px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff4b8a, #ff7ac0);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      transition: opacity 0.8s ease 2s, transform 0.8s ease 2s;
+    }
+
+    .accept-btn.show-btn {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Carta */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+
+    .letter-overlay.show-letter {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-box {
+      background: #fff;
+      color: #333;
+      max-width: 360px;
+      width: 90%;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+      text-align: left;
+      position: relative;
+    }
+
+    .letter-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .letter-body {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .letter-close {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff4b8a, #ff7ac0);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .letter-footer {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 6px;
+      clear: both;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="hint">Toca el corazón…</div>
+    <div class="intro-text">Para mi 14 de febrero por siempre 💘</div>
+
+    <div class="heart-plant" id="heartPlant">
+      <div class="glow" id="glow"></div>
+
+      <svg viewBox="0 0 330 420">
+
+        <!-- Semilla -->
+        <path class="seed-heart"
+          d="M165 210
+             C 135 175, 100 175, 100 210
+             C 100 240, 135 270, 165 295
+             C 195 270, 230 240, 230 210
+             C 230 175, 195 175, 165 210 Z"
+          fill="#ff3366" />
+
+        <!-- Tronco -->
+        <rect class="tree-part" x="150" y="210" width="30" height="160" rx="10" fill="#7b3f1d" />
+
+        <!-- Ramas -->
+        <path class="branch" d="M165 230 C120 220, 90 200, 60 180" stroke="#7b3f1d" stroke-width="6" fill="none" />
+        <path class="branch" d="M165 230 C210 220, 240 200, 270 180" stroke="#7b3f1d" stroke-width="6" fill="none" />
+        <path class="branch" d="M165 260 C130 260, 100 250, 70 240" stroke="#7b3f1d" stroke-width="5" fill="none" />
+        <path class="branch" d="M165 260 C200 260, 230 250, 260 240" stroke="#7b3f1d" stroke-width="5" fill="none" />
+
+        <!-- COPA -->
+        <g fill="#ff5b8a">
+          <path class="leaf-heart leaf1" d="M70 160 C40 120, 0 140, 20 185 C40 230, 80 260, 110 255 C140 250, 150 210, 130 180 C110 150, 90 150, 70 160 Z" />
+          <path class="leaf-heart leaf2" d="M260 160 C290 120, 330 140, 310 185 C290 230, 250 260, 220 255 C190 250, 180 210, 200 180 C220 150, 240 150, 260 160 Z" />
+          <path class="leaf-heart leaf3" d="M165 110 C130 80, 100 100, 110 140 C120 180, 150 210, 165 220 C180 210, 210 180, 220 140 C230 100, 200 80, 165 110 Z" />
+        </g>
+
+        <g fill="#ff7aa3">
+          <path class="leaf-heart leaf4" d="M50 220 C30 200, 10 205, 15 230 C20 255, 40 275, 60 285 C80 275, 95 255, 90 230 C85 205, 70 205, 50 220 Z" />
+          <path class="leaf-heart leaf5" d="M280 220 C260 200, 240 205, 245 230 C250 255, 270 275, 290 285 C310 275, 325 255, 320 230 C315 205, 300 205, 280 220 Z" />
+          <path class="leaf-heart leaf6" d="M165 160 C145 145, 130 150, 130 170 C130 190, 145 210, 165 225 C185 210, 200 190, 200 170 C200 150, 185 145, 165 160 Z" />
+        </g>
+
+        <g fill="#ff8ab5">
+          <circle class="leaf-heart leaf7" cx="120" cy="200" r="10" />
+          <circle class="leaf-heart leaf8" cx="210" cy="200" r="10" />
+          <circle class="leaf-heart leaf9" cx="140" cy="240" r="8" />
+          <circle class="leaf-heart leaf10" cx="190" cy="240" r="8" />
+        </g>
+
+      </svg>
+    </div>
+
+    <div class="message" id="loveMessage">
+      Contigo, lo que empezó como una semilla<br>
+      se convirtió en mi árbol favorito, Púlpito🐙💕.<br><br>
+      ¿Aceptas seguir creciendo conmigo?
+    </div>
+
+    <button class="accept-btn" id="acceptBtn">Sí, acepto 💖</button>
+  </div>
+
+  <!-- Carta -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-box">
+      <div class="letter-title">Para ti, Púlpito🐙💕</div>
+      <div class="letter-body">
+        Este árbol brotó de una semilla diminuta, tal como nació 	lo que siento por ti. Con cada risa y cada instante 	compartido, fue echando raíces y creciendo casi sin que 	lo notara.<br><br>
+
+	Hoy ya no es solo un comienzo; es algo lleno de vida, 	inmenso y habitado por ti. Si lees esto, es porque mi 	único deseo es seguir floreciendo a tu lado: paso a paso, 	hoja a hoja, corazón a corazón. 💕
+      </div>
+      <button class="letter-close" id="closeLetter">Cerrar</button>
+      <div class="letter-footer">
+        Con cariño,<br>
+        Tu amado 🧞‍♂️.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const heartPlant = document.getElementById('heartPlant');
+    const loveMessage = document.getElementById('loveMessage');
+    const acceptBtn = document.getElementById('acceptBtn');
+    const glow = document.getElementById('glow');
+    const letterOverlay = document.getElementById('letterOverlay');
+    const closeLetter = document.getElementById('closeLetter');
+
+    let activated = false;
+
+    heartPlant.addEventListener('click', () => {
+      if (!activated) {
+        heartPlant.classList.add('active');
+        glow.classList.add('active-glow');
+        loveMessage.classList.add('show-message');
+        acceptBtn.classList.add('show-btn');
+        activated = true;
+      }
+    });
+
+    acceptBtn.addEventListener('click', () => {
+      letterOverlay.classList.add('show-letter');
+    });
+
+    closeLetter.addEventListener('click', () => {
+      letterOverlay.classList.remove('show-letter');
+    });
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) {
+        letterOverlay.classList.remove('show-letter');
+      }
+    });
+  </script>
+
+</body>
+</html>
